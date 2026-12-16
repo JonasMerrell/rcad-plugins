@@ -66,8 +66,9 @@ the same, runs every command and exporter with defaults, then runs `tests/*.rhai
 | `files` | read and write files on this computer (its commands and exporters) |
 | `network` | reach the internet (http_get / http_post in its commands and exporters) |
 | `process` | run its own program on this computer, with your user's rights (an external-process plugin) |
+| `agent` | ask Claude, with your sign-in and your Claude usage, to work on the open document with rCAD's tools (from its commands, with the pictures you give them) |
 
-Parameter kinds: `length`, `angle`, `number`, `count`, `bool`, `text`. `text` is for command and exporter forms only.
+Parameter kinds: `length`, `angle`, `number`, `count`, `bool`, `text`, `image`. `text` and `image` (a picture the user picks; the value is its path) are for command and exporter forms only.
 
 ## Script API
 
@@ -329,4 +330,11 @@ Feature scripts get only these: shapes, booleans, queries, numbers. Their parame
 
 - `http_get(_: string) -> string`
 - `http_post(_: string, _: string) -> string`
+
+### With `agent`
+
+`doc.agent(prompt[, #{images: [...], effort}])` asks Claude, with the user's sign-in, to work on the document with rCAD's tools; its changes come back into `doc` and it returns Claude's reply. Pictures must come from the command's `image` inputs (or the plugin has `files`).
+
+- `agent(_: &mut Document, _: string) -> string`
+- `agent(_: &mut Document, _: string, _: map) -> string`
 

@@ -75,6 +75,23 @@
         "command: Mounting plate"
       ],
       "path": "mounting-plate"
+    },
+    {
+      "id": "photo-holders",
+      "name": "Holders from a photo",
+      "version": "1.0.0",
+      "description": "Photograph a tool next to a ruler (or anything of known size) and Claude makes a Gridfinity bin with a pocket shaped like it, or a Honeycomb Storage Wall holder for it.",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [
+        "agent"
+      ],
+      "provides": [
+        "command: Gridfinity bin from a photo",
+        "command: HSW holder from a photo"
+      ],
+      "path": "photo-holders"
     }
   ]
 }

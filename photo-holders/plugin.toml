@@ -1,0 +1,73 @@
+[plugin]
+id = "photo-holders"
+name = "Holders from a photo"
+version = "1.0.0"
+author = "rCAD"
+description = "Photograph a tool next to a ruler (or anything of known size) and Claude makes a Gridfinity bin with a pocket shaped like it, or a Honeycomb Storage Wall holder for it."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/photo-holders"
+permissions = ["agent"]
+requires = ["gridfinity", "honeycomb-wall"]
+
+[[command]]
+name = "Gridfinity bin from a photo"
+script = "bin.rhai"
+include = ["prompt.rhai"]
+description = "A solid Gridfinity bin with a pocket in the tool's shape, measured from the photo."
+toolbar = true
+[[command.input]]
+name = "photo"
+label = "Photo of the tool, from above"
+kind = "image"
+[[command.input]]
+name = "reference"
+label = "Scale reference in the photo"
+kind = "text"
+default = "a ruler with millimetre marks"
+[[command.input]]
+name = "depth"
+label = "Pocket depth"
+kind = "length"
+default = 15
+[[command.input]]
+name = "clearance"
+label = "Clearance around the tool"
+kind = "length"
+default = 1
+[[command.input]]
+name = "height_units"
+label = "Height in 7 mm units (0: just enough)"
+kind = "count"
+default = 0
+[[command.input]]
+name = "notes"
+label = "Anything else"
+kind = "text"
+default = ""
+
+[[command]]
+name = "HSW holder from a photo"
+script = "hsw.rhai"
+include = ["prompt.rhai"]
+description = "A Honeycomb Storage Wall insert with a holder for the tool, measured from the photo."
+toolbar = true
+[[command.input]]
+name = "photo"
+label = "Photo of the tool"
+kind = "image"
+[[command.input]]
+name = "reference"
+label = "Scale reference in the photo"
+kind = "text"
+default = "a ruler with millimetre marks"
+[[command.input]]
+name = "style"
+label = "How it should hold the tool"
+kind = "text"
+default = "whatever suits it: a cradle, a clip or a slot it drops into"
+[[command.input]]
+name = "clearance"
+label = "Clearance around the tool"
+kind = "length"
+default = 1

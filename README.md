@@ -10,6 +10,7 @@ here is one plugin; [`index.json`](index.json) lists them, and it is what rCAD's
 | [honeycomb-wall](honeycomb-wall) | Honeycomb Storage Wall panels of any size and inserts for its cells (hooks, pegs, holders) |
 | [mounting-plate](mounting-plate) | a command: a mounting plate with corner holes as ordinary, editable features |
 | [bom-csv](bom-csv) | an exporter: the parts list as CSV |
+| [photo-holders](photo-holders) | photograph a tool next to a ruler and Claude makes a Gridfinity bin with a pocket in its shape, or an HSW holder for it |
 | [bolt-circle](bolt-circle) | an external-process plugin in Python: a command, a form panel and a web panel |
 
 ![A Gridfinity bin in rCAD](gridfinity/images/dialog.png)
