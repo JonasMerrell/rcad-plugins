@@ -20,11 +20,14 @@ jobs:
         run: |
           gh release download $TAG --repo JonasMerrell/rCAD --pattern 'rcad-linux-x86_64.tar.xz' --dir rcad-dl
           tar -C rcad-dl -xf rcad-dl/rcad-linux-x86_64.tar.xz
-          echo "$PWD/rcad-dl" >> "$GITHUB_PATH"
-          rcad-dl/rcad --version
-          if ! rcad-dl/rcad plugin --help > /dev/null 2>&1; then
+          # the archive holds the program, or a folder with it and its files
+          bin=$(find rcad-dl -type f -name rcad -perm -u+x | head -n 1)
+          [ -n "$bin" ] || { echo "::error::no rcad program in the archive"; exit 1; }
+          echo "$(dirname "$PWD/$bin")" >> "$GITHUB_PATH"
+          "$bin" --version
+          if ! "$bin" plugin --help > /dev/null 2>&1; then
             # until an rCAD release has plugins, say so instead of failing every push
-            echo "::warning::$(rcad-dl/rcad --version) has no plugin support yet; the plugins weren't tested"
+            echo "::warning::$("$bin" --version) has no plugin support yet; the plugins weren't tested"
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
       - name: Test every plugin
