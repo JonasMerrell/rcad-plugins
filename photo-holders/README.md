@@ -18,6 +18,12 @@ in about a minute:
 
 ![the pocket from above](images/example-bin-top.png)
 
+*HSW holder from a photo* on the same photo (about 2½ minutes) made an insert with a shelf the
+shaft drops into through an 8 mm slot, the handle resting on top behind a 3 mm lip, on two 45° ribs so
+it prints standing on its back:
+
+![an HSW insert with a slotted shelf](images/example-hsw.png)
+
 Everything it makes is ordinary features (the bin or insert, sketches, extrudes), so you can fix
 the pocket by hand afterwards. The form asks for the photo, what the scale reference is, the pocket
 depth, the clearance and anything else you want it to know.
