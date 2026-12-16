@@ -1,0 +1,13 @@
+[plugin]
+id = "bolt-circle"
+name = "Bolt circle"
+version = "1.0.0"
+author = "rCAD"
+description = "An example plugin in Python (an external process): a bolt-circle flange command, a form panel and a web panel."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/bolt-circle"
+permissions = ["process"]
+
+[process]
+command = ["python3", "main.py"]

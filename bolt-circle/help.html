@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolt circle</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:40em;margin:2em auto;padding:0 1em;color:#222}code{background:#eee;padding:0 .3em;border-radius:3px}</style>
+<h1>Bolt circle</h1>
+<p>An example of an rCAD plugin written in Python. rCAD starts <code>main.py</code> and talks to it
+over its standard input and output (JSON-RPC, protocol <code>rcad-plugin/1</code>).</p>
+<p>The plugin calls rCAD's own tools back (<code>create_sketch</code>, <code>sketch_add</code>,
+<code>add_feature</code>), so the flange it adds is an ordinary sketch and extrude you can edit; its
+thickness is the variable <code>flange_t</code>.</p>
+<p>This page is its <em>web panel</em>: a file in the plugin's folder that rCAD shows in its web viewer.</p>

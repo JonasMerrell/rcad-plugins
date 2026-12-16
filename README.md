@@ -10,6 +10,7 @@ here is one plugin; [`index.json`](index.json) lists them, and it is what rCAD's
 | [honeycomb-wall](honeycomb-wall) | Honeycomb Storage Wall panels of any size and inserts for its cells (hooks, pegs, holders) |
 | [mounting-plate](mounting-plate) | a command: a mounting plate with corner holes as ordinary, editable features |
 | [bom-csv](bom-csv) | an exporter: the parts list as CSV |
+| [bolt-circle](bolt-circle) | an external-process plugin in Python: a command, a form panel and a web panel |
 
 ![A Gridfinity bin in rCAD](gridfinity/images/dialog.png)
 
@@ -45,6 +46,9 @@ offers to update a document's copy; it never does so on its own.
 - Rhai scripts (`.rhai`). Feature scripts get their parameters as variables and return shapes; command
   scripts get the open document as `doc` and change it with the same operations as rCAD's MCP tools;
   exporters return the file's text;
+- or, instead of Rhai, a program in any language (`[process]`): rCAD talks JSON-RPC to it over
+  stdin/stdout and it calls rCAD's tools back; see [bolt-circle](bolt-circle) and its
+  `rcad_plugin.py` helper for Python;
 - `tests/`: `*.rhai` scripts (throw to fail) and `*.json` tool-call lists (`rcad run`), run with the
   plugin installed.
 

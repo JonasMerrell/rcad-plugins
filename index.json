@@ -3,6 +3,22 @@
   "archive": "https://codeload.github.com/JonasMerrell/rcad-plugins/zip/refs/heads/main",
   "plugins": [
     {
+      "id": "bolt-circle",
+      "name": "Bolt circle",
+      "version": "1.0.0",
+      "description": "An example plugin in Python (an external process): a bolt-circle flange command, a form panel and a web panel.",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [
+        "process"
+      ],
+      "provides": [
+        "program: python3 main.py"
+      ],
+      "path": "bolt-circle"
+    },
+    {
       "id": "bom-csv",
       "name": "Parts list (CSV)",
       "version": "1.0.0",
