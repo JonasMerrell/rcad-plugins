@@ -1,0 +1,46 @@
+[plugin]
+id = "mounting-plate"
+name = "Mounting plate"
+version = "1.0.0"
+author = "rCAD"
+description = "A command that adds a mounting plate with corner holes as ordinary, editable sketch, extrude and fillet features."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/mounting-plate"
+permissions = []
+
+[[command]]
+name = "Mounting plate"
+script = "plate.rhai"
+description = "A plate with a hole in each corner, made of native features you can edit afterwards."
+toolbar = true
+[[command.input]]
+name = "width"
+label = "Width"
+kind = "length"
+default = 80
+[[command.input]]
+name = "depth"
+label = "Depth"
+kind = "length"
+default = 50
+[[command.input]]
+name = "thickness"
+label = "Thickness"
+kind = "length"
+default = 5
+[[command.input]]
+name = "hole"
+label = "Hole diameter"
+kind = "length"
+default = 4.5
+[[command.input]]
+name = "inset"
+label = "Hole inset from the edges"
+kind = "length"
+default = 6
+[[command.input]]
+name = "corner"
+label = "Corner radius"
+kind = "length"
+default = 4

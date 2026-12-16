@@ -1,0 +1,72 @@
+[plugin]
+id = "honeycomb-wall"
+name = "Honeycomb Storage Wall"
+version = "1.0.0"
+author = "rCAD"
+description = "Honeycomb Storage Wall (HSW) panels of any size and inserts for its cells: hooks, pegs, holders with a hole."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/honeycomb-wall"
+permissions = []
+
+[[feature]]
+name = "HSW panel"
+script = "panel.rhai"
+include = ["lib.rhai"]
+description = "A wall panel of columns × rows of 20 mm hexagonal cells, 8 mm deep."
+[[feature.param]]
+name = "columns"
+label = "Columns"
+kind = "count"
+default = 5
+[[feature.param]]
+name = "rows"
+label = "Rows"
+kind = "count"
+default = 4
+
+[[feature]]
+name = "HSW insert"
+script = "insert.rhai"
+include = ["lib.rhai"]
+description = "An insert that clicks into a cell, with an optional hook, peg or hole."
+[[feature.param]]
+name = "fit"
+label = "Clearance per side"
+kind = "length"
+default = 0.15
+[[feature.param]]
+name = "catch_height"
+label = "Catch height"
+kind = "length"
+default = 0.4
+[[feature.param]]
+name = "slot"
+label = "Flex slot width (0: none)"
+kind = "length"
+default = 1.2
+[[feature.param]]
+name = "hook_length"
+label = "Hook length (0: none)"
+kind = "length"
+default = 0
+[[feature.param]]
+name = "hook_diameter"
+label = "Hook diameter"
+kind = "length"
+default = 6
+[[feature.param]]
+name = "peg_length"
+label = "Peg length (0: none)"
+kind = "length"
+default = 0
+[[feature.param]]
+name = "peg_diameter"
+label = "Peg diameter"
+kind = "length"
+default = 8
+[[feature.param]]
+name = "hole_diameter"
+label = "Hole through it (0: none)"
+kind = "length"
+default = 0

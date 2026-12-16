@@ -1,0 +1,21 @@
+[plugin]
+id = "bom-csv"
+name = "Parts list (CSV)"
+version = "1.0.0"
+author = "rCAD"
+description = "An exporter: the Part Studio's parts with their material, volume, mass and size as a CSV file for a spreadsheet."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/bom-csv"
+permissions = []
+
+[[exporter]]
+name = "Parts list"
+script = "bom.rhai"
+extension = "csv"
+description = "One row per part: name, material, volume, mass, bounding box."
+[[exporter.input]]
+name = "separator"
+label = "Separator"
+kind = "text"
+default = ","

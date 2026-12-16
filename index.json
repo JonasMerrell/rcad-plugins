@@ -1,0 +1,64 @@
+{
+  "format": "rcad-plugins/1",
+  "archive": "https://codeload.github.com/JonasMerrell/rcad-plugins/zip/refs/heads/main",
+  "plugins": [
+    {
+      "id": "bom-csv",
+      "name": "Parts list (CSV)",
+      "version": "1.0.0",
+      "description": "An exporter: the Part Studio's parts with their material, volume, mass and size as a CSV file for a spreadsheet.",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [],
+      "provides": [
+        "exporter: Parts list (.csv)"
+      ],
+      "path": "bom-csv"
+    },
+    {
+      "id": "gridfinity",
+      "name": "Gridfinity",
+      "version": "1.0.0",
+      "description": "Gridfinity baseplates and bins (42 mm grid, 7 mm height units, stacking lip, dividers, scoops, label tabs, magnet and screw holes).",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [],
+      "provides": [
+        "feature: Gridfinity bin",
+        "feature: Gridfinity baseplate"
+      ],
+      "path": "gridfinity"
+    },
+    {
+      "id": "honeycomb-wall",
+      "name": "Honeycomb Storage Wall",
+      "version": "1.0.0",
+      "description": "Honeycomb Storage Wall (HSW) panels of any size and inserts for its cells: hooks, pegs, holders with a hole.",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [],
+      "provides": [
+        "feature: HSW panel",
+        "feature: HSW insert"
+      ],
+      "path": "honeycomb-wall"
+    },
+    {
+      "id": "mounting-plate",
+      "name": "Mounting plate",
+      "version": "1.0.0",
+      "description": "A command that adds a mounting plate with corner holes as ordinary, editable sketch, extrude and fillet features.",
+      "author": "rCAD",
+      "license": "MIT",
+      "min_rcad": "0.19.0",
+      "permissions": [],
+      "provides": [
+        "command: Mounting plate"
+      ],
+      "path": "mounting-plate"
+    }
+  ]
+}

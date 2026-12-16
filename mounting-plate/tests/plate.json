@@ -1,0 +1,6 @@
+[
+  {"tool": "new_document", "args": {}},
+  {"tool": "plugin_run", "args": {"plugin": "mounting-plate", "command": "Mounting plate", "inputs": {"width": 100, "depth": 60}}},
+  {"tool": "describe", "args": {}},
+  {"tool": "set_variable", "args": {"name": "plate_w", "expr": "120"}}
+]

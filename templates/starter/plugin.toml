@@ -1,0 +1,47 @@
+[plugin]
+id = "starter"
+name = "Starter"
+version = "0.1.0"
+author = ""
+description = "What it does, in one line."
+license = "MIT"
+min_rcad = "0.19.0"
+# files, network: only commands and exporters use them; features never get them
+permissions = []
+
+[[feature]]
+name = "Starter block"
+script = "feature.rhai"
+description = "A rounded block."
+[[feature.param]]
+name = "width"
+label = "Width"
+kind = "length"
+default = 40
+[[feature.param]]
+name = "height"
+label = "Height"
+kind = "length"
+default = 10
+[[feature.param]]
+name = "round"
+label = "Round the edges"
+kind = "bool"
+default = true
+
+[[command]]
+name = "Starter: plate with holes"
+script = "command.rhai"
+description = "Adds a plate with a hole in each corner as editable sketch and extrude features."
+toolbar = true
+[[command.input]]
+name = "size"
+label = "Size"
+kind = "length"
+default = 60
+
+[[exporter]]
+name = "Starter: part list"
+script = "export.rhai"
+extension = "txt"
+description = "The parts and their volumes, one per line."

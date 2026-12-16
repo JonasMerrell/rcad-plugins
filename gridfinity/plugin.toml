@@ -1,0 +1,127 @@
+[plugin]
+id = "gridfinity"
+name = "Gridfinity"
+version = "1.0.0"
+author = "rCAD"
+description = "Gridfinity baseplates and bins (42 mm grid, 7 mm height units, stacking lip, dividers, scoops, label tabs, magnet and screw holes)."
+license = "MIT"
+min_rcad = "0.19.0"
+homepage = "https://github.com/JonasMerrell/rcad-plugins/tree/main/gridfinity"
+permissions = []
+
+[[feature]]
+name = "Gridfinity bin"
+script = "bin.rhai"
+include = ["lib.rhai"]
+description = "A bin of W × D grid units, H × 7 mm tall, with the stacking lip."
+[[feature.param]]
+name = "units_x"
+label = "Width (units of 42 mm)"
+kind = "count"
+default = 2
+[[feature.param]]
+name = "units_y"
+label = "Depth (units of 42 mm)"
+kind = "count"
+default = 1
+[[feature.param]]
+name = "units_z"
+label = "Height (units of 7 mm)"
+kind = "count"
+default = 3
+[[feature.param]]
+name = "stacking_lip"
+label = "Stacking lip"
+kind = "bool"
+default = true
+[[feature.param]]
+name = "wall"
+label = "Wall thickness"
+kind = "length"
+default = 1.2
+[[feature.param]]
+name = "solid"
+label = "Solid (to cut a tool's shape into)"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "compartments_x"
+label = "Compartments across"
+kind = "count"
+default = 1
+[[feature.param]]
+name = "compartments_y"
+label = "Compartments front to back"
+kind = "count"
+default = 1
+[[feature.param]]
+name = "divider"
+label = "Divider thickness"
+kind = "length"
+default = 1.2
+[[feature.param]]
+name = "scoop"
+label = "Scoop at the front"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "scoop_radius"
+label = "Scoop radius"
+kind = "length"
+default = 10
+[[feature.param]]
+name = "label"
+label = "Label tab"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "label_depth"
+label = "Label tab depth"
+kind = "length"
+default = 13
+[[feature.param]]
+name = "label_width"
+label = "Label tab width (0: full)"
+kind = "length"
+default = 0
+[[feature.param]]
+name = "magnets"
+label = "Magnet holes (6.5 × 2.4)"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "screws"
+label = "Screw holes (M3)"
+kind = "bool"
+default = false
+
+[[feature]]
+name = "Gridfinity baseplate"
+script = "baseplate.rhai"
+include = ["lib.rhai"]
+description = "A baseplate of W × D grid units; magnets, screws or weights add a floor."
+[[feature.param]]
+name = "units_x"
+label = "Width (units of 42 mm)"
+kind = "count"
+default = 3
+[[feature.param]]
+name = "units_y"
+label = "Depth (units of 42 mm)"
+kind = "count"
+default = 2
+[[feature.param]]
+name = "magnets"
+label = "Magnet holes"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "screws"
+label = "Screw holes (counterbored)"
+kind = "bool"
+default = false
+[[feature.param]]
+name = "weighted"
+label = "Weight pockets underneath"
+kind = "bool"
+default = false

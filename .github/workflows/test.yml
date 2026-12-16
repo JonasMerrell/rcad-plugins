@@ -1,0 +1,53 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rcad:
+        description: "rCAD release tag to test with (default: the latest release)"
+        required: false
+
+jobs:
+  plugins:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download rCAD
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.rcad }}
+        run: |
+          gh release download $TAG --repo JonasMerrell/rCAD --pattern 'rcad-linux-x86_64.tar.xz' --dir rcad-dl
+          tar -C rcad-dl -xf rcad-dl/rcad-linux-x86_64.tar.xz
+          echo "$PWD/rcad-dl" >> "$GITHUB_PATH"
+          rcad-dl/rcad --version
+          if ! rcad-dl/rcad plugin --help > /dev/null 2>&1; then
+            # until an rCAD release has plugins, say so instead of failing every push
+            echo "::warning::$(rcad-dl/rcad --version) has no plugin support yet; the plugins weren't tested"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - name: Test every plugin
+        if: env.SKIP != '1'
+        run: |
+          failed=0
+          for dir in */; do
+            [ -f "$dir/plugin.toml" ] || continue
+            echo "::group::$dir"
+            rcad plugin test "$dir" || failed=1
+            echo "::endgroup::"
+          done
+          (cd templates && rcad plugin test starter) || failed=1
+          exit $failed
+      - name: index.json lists every plugin
+        if: env.SKIP != '1'
+        run: |
+          rcad plugin index . --archive https://codeload.github.com/JonasMerrell/rcad-plugins/zip/refs/heads/main
+          git diff --exit-code index.json || { echo "::error::index.json is out of date: run the command above and commit it"; exit 1; }
+      - name: docs/reference.md matches this rCAD
+        if: env.SKIP != '1'
+        run: |
+          rcad plugin docs > /tmp/reference.md
+          if ! diff -q <(tail -n +4 docs/reference.md) <(tail -n +4 /tmp/reference.md) > /dev/null; then
+            echo "::warning::docs/reference.md differs from this rCAD's: run 'rcad plugin docs > docs/reference.md'"
+          fi
